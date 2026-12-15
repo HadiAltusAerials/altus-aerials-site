@@ -561,6 +561,8 @@ const AD={timer:null,until:0,pending:null,qt:null,
   this.show(text,state,ms);if(text&&!low)this.until=now+2000;if(text&&!this.fromIdle)this.lastReal=Date.now();}};
 new IntersectionObserver(es=>es.forEach(e=>{$('adambar').classList.toggle('show',!e.isIntersecting);if(!e.isIntersecting)$('hbub').classList.remove('on');}),{threshold:0}).observe(document.querySelector('.adamwrap'));
 setTimeout(()=>AD.say("Hi! I'm Adam.",'wave',1200),500);
+// iPhone: when the keyboard opens, Safari pans the page and fixed bars slide off the top. Keep the Adam bar pinned to what's visible.
+if(window.visualViewport){const vv=window.visualViewport;const pin=()=>{$('adambar').style.top=Math.max(0,Math.round(vv.offsetTop))+'px';};vv.addEventListener('resize',pin);vv.addEventListener('scroll',pin);pin();}
 let thinkT=null;
 document.querySelectorAll('#about input[type=text], #about textarea').forEach(el=>el.addEventListener('input',()=>{
   if(!thinkT)AD.say('Taking notes...','think',0,true);clearTimeout(thinkT);thinkT=setTimeout(()=>{thinkT=null;AD.say(null,'',0,true);},1000);}));
