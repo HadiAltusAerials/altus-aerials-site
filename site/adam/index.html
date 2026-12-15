@@ -73,6 +73,7 @@
   .adam-st,.adamwrap,#adambar,.bubble,.hbub{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
   .row.appopen{display:none;margin-top:10px}
   .is-mobile .row.appopen{display:flex}
+  @media (hover:none) and (pointer:coarse){.row.appopen{display:flex}}
   .adam-st.giggle .adamsvg{animation:giggle .8s ease}
   .adam-st.giggle.g2 .adamsvg{animation:giggle2 .7s ease}
   .adam-st.giggle.g3 .adamsvg{animation:giggle3 .7s ease}
@@ -566,7 +567,9 @@ setTimeout(()=>AD.say("Hi! I'm Adam.",'wave',1200),500);
 // Phones: "Open the app" buttons. Try the installed app; if it doesn't open, fall back to the website.
 (function(){
   const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
-  if(!ios&&!android) return;
+  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+  if(!ios&&!android&&!touch) return;
+  const ios2=ios||(!android&&/Mac|iP/.test(navigator.platform||''));
   document.documentElement.classList.add('is-mobile');
   const APPS={chatgpt:{ios:'chatgpt://',pkg:'com.openai.chatgpt',web:'https://chatgpt.com'},
     gemini:{ios:'googlegemini://',pkg:'com.google.android.apps.bard',web:'https://gemini.google.com'},
@@ -574,7 +577,7 @@ setTimeout(()=>AD.say("Hi! I'm Adam.",'wave',1200),500);
     grok:{ios:'grok://',pkg:'ai.x.grok',web:'https://grok.com'}};
   document.querySelectorAll('.openapp').forEach(a=>a.addEventListener('click',e=>{
     const A=APPS[a.dataset.app]; if(!A) return; e.preventDefault();
-    if(android){ location.href='intent://#Intent;package='+A.pkg+';S.browser_fallback_url='+encodeURIComponent(A.web)+';end'; return; }
+    if(android||(!ios2)){ if(!android){ location.href=A.web; return; }  location.href='intent://#Intent;package='+A.pkg+';S.browser_fallback_url='+encodeURIComponent(A.web)+';end'; return; }
     let left=false; const onHide=()=>{ if(document.hidden) left=true; };
     document.addEventListener('visibilitychange',onHide);
     setTimeout(()=>{ document.removeEventListener('visibilitychange',onHide); if(!left&&!document.hidden) location.href=A.web; },1600);
