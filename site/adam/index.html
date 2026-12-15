@@ -70,6 +70,7 @@
   @keyframes dance{0%,100%{transform:none}12%{transform:translateX(-5%) rotate(-8deg) translateY(-3%)}25%{transform:translateY(1%) scale(1.03,.97)}37%{transform:translateX(5%) rotate(8deg) translateY(-3%)}50%{transform:translateY(1%) scale(1.03,.97)}62%{transform:translateX(-5%) rotate(-8deg) translateY(-3%)}75%{transform:translateY(1%) scale(1.03,.97)}87%{transform:translateX(5%) rotate(8deg) translateY(-3%)}}
   .adam-st.dance .e-open,.adam-st.dance .m-smile,.adam-st.giggle .e-open,.adam-st.giggle .m-smile,.adam-st.love .e-open{display:none}
   .adam-st.dance .e-happy,.adam-st.dance .m-open,.adam-st.giggle .e-happy,.adam-st.giggle .m-open,.adam-st.love .e-happy{display:inline}
+  .adam-st,.adamwrap,#adambar,.bubble,.hbub{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
   .adam-st.giggle .adamsvg{animation:giggle .8s ease}
   .adam-st.giggle.g2 .adamsvg{animation:giggle2 .7s ease}
   .adam-st.giggle.g3 .adamsvg{animation:giggle3 .7s ease}
@@ -645,6 +646,7 @@ let taps=0;function giggle(){idleTok++;taps++;ALL().forEach(a=>{IDLE_CLS.forEach
   svgs().forEach(s=>[0,1,2].forEach(i=>setTimeout(()=>floatUp(s,'heart',-40+i*40,-62,{dy:-34,scale:1.5,dur:1300}),i*120)));
   const tok=idleTok;setTimeout(()=>{if(tok===idleTok)setCls(null,['giggle','g2','g3']);},850);}
 ALL().forEach(a=>a.addEventListener('click',()=>{if(reduceMo()||sneezing)return;giggle();}));
+ALL().forEach(a=>a.addEventListener('mousedown',e=>{if(e.detail>1)e.preventDefault();}));
 const IDLES=[sneeze,yawn,doze,dance,heartPuff];let lastIdle=null;
 function idle(){if(window.adamNoAuto||reduceMo()||formActive()||isBusy()||document.hidden)return;let f;do{f=IDLES[Math.floor(Math.random()*IDLES.length)];}while(f===lastIdle);lastIdle=f;f();}
 (function loop(){setTimeout(()=>{idle();loop();},14000+Math.random()*14000);})();
